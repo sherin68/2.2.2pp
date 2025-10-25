@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Список Машин</title>
+
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 60%;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Список машин</h1>
+
+<p>Запрошенное количество: <span th:text="${#lists.size(cars)}">5</span></p>
+
+<table>
+    <thead>
+    <tr>
+        <th>Серия</th>
+        <th>Модель</th>
+        <th>Цвет</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="car : ${cars}">
+        <td th:text="${car.series}"></td>
+        <td th:text="${car.name}"></td>
+        <td th:text="${car.color}"></td>
+    </tr>
+    </tbody>
+</table>
+
+<p>
+    Проверка запросов:
+    <a href="/cars?count=2">2 машины</a> |
+    <a href="/cars?count=5">Весь список</a>
+</p>
+
+</body>
+</html>
