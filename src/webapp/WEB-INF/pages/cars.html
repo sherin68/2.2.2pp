@@ -2,7 +2,7 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Список Машин</title>
+    <title>List of Cars</title>
 
     <style>
         table {
@@ -21,16 +21,16 @@
 </head>
 <body>
 
-<h1>Список машин</h1>
+<h1>List of Cars</h1>
 
-<p>Запрошенное количество: <span th:text="${#lists.size(cars)}">5</span></p>
+<p>Count: <span th:text="${#lists.size(cars)}">5</span></p>
 
 <table>
     <thead>
     <tr>
-        <th>Серия</th>
-        <th>Модель</th>
-        <th>Цвет</th>
+        <th>Series</th>
+        <th>Model</th>
+        <th>Color</th>
     </tr>
     </thead>
     <tbody>
@@ -43,9 +43,9 @@
 </table>
 
 <p>
-    Проверка запросов:
-    <a href="/cars?count=2">2 машины</a> |
-    <a href="/cars?count=5">Весь список</a>
+    Request validation:
+    <a href="/cars?count=2">2 cars</a> |
+    <a href="/cars?count=5">All cars</a>
 </p>
 
 </body>
